@@ -28,7 +28,7 @@
             --locked:      #c08a3e;
             --font-display: "Fraunces", "EB Garamond", Georgia, serif;
             --font-mono:    "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-            --font-scale:   1;
+            --font-scale:   1.1;
         }
 
         * { box-sizing: border-box; }
@@ -151,6 +151,36 @@
             justify-content: space-between;
         }
         .panel-title .glyph { font-size: 14px; letter-spacing: 0; color: var(--accent-hi); }
+        .panel-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .panel[data-collapsed="true"] .panel-body { display: none; }
+        .panel-title[data-collapsible="true"] {
+            cursor: pointer;
+            user-select: none;
+        }
+        .panel-title[data-collapsible="true"]:hover { color: var(--accent-hi); }
+        .panel-title[data-collapsible="true"]:focus {
+            outline: none;
+            color: var(--accent-hi);
+        }
+        .panel-title-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+        .panel-collapse-glyph {
+            font-size: 13px;
+            letter-spacing: 0;
+            color: var(--text-dim);
+            transition: transform 0.15s ease;
+        }
+        .panel[data-collapsed="true"] .panel-collapse-glyph {
+            transform: rotate(-90deg);
+        }
 
         /* ------ FORM CONTROLS ------ */
         label {
@@ -605,6 +635,200 @@
             letter-spacing: 0.14em;
         }
 
+        .participants-top-layout {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.4fr);
+            gap: 14px;
+            align-items: start;
+        }
+        .participants-left-column,
+        .participants-right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+        .participant-detail-row {
+            margin-top: 14px;
+            min-width: 0;
+        }
+        .participant-whale-board {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .participants-left-column .participant-whale-board {
+            grid-template-columns: 1fr;
+            margin-bottom: 0;
+        }
+        .participants-right-column .participant-overview-grid,
+        .participant-detail-row .participant-detail-shell {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .whale-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            border-radius: 2px;
+            padding: 12px 14px;
+        }
+        .whale-card-title {
+            color: var(--accent);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            margin-bottom: 8px;
+        }
+        .whale-hero-name {
+            font-family: var(--font-display);
+            font-size: 19px;
+            color: var(--accent-hi);
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+        .whale-hero-metric {
+            font-size: 20px;
+            font-family: var(--font-display);
+            letter-spacing: -0.01em;
+        }
+        .whale-hero-metric.pos { color: var(--pass); }
+        .whale-hero-metric.neg { color: var(--fail); }
+        .whale-hero-sub {
+            color: var(--text-dim);
+            font-size: 10.5px;
+            margin-top: 4px;
+            letter-spacing: 0.03em;
+        }
+        .whale-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .whale-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 8px;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .whale-row:first-child {
+            padding-top: 0;
+            border-top: 0;
+        }
+        .whale-jump {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .whale-jump:hover {
+            background: transparent;
+            border: 0;
+            color: var(--accent-hi);
+        }
+        .whale-row-name {
+            display: block;
+            font-size: 11.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .whale-row-sub {
+            display: block;
+            color: var(--text-faint);
+            font-size: 9.5px;
+            margin-top: 2px;
+            letter-spacing: 0.03em;
+        }
+        .whale-row-value {
+            font-size: 12px;
+            font-family: var(--font-mono);
+        }
+        .whale-row-value.pos { color: var(--pass); }
+        .whale-row-value.neg { color: var(--fail); }
+        .participant-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .participant-overview-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            border-radius: 2px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s, transform 0.15s;
+        }
+        .participant-overview-card:hover {
+            border-color: var(--accent-dim);
+            background: var(--bg-elev);
+            transform: translateY(-1px);
+        }
+        .participant-overview-card.active {
+            border-color: var(--accent-dim);
+            background: var(--bg-elev);
+            box-shadow: inset 0 0 0 1px rgba(192, 138, 62, 0.15);
+        }
+        .participant-overview-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .participant-overview-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            color: var(--accent-hi);
+            line-height: 1.1;
+        }
+        .participant-overview-addr {
+            color: var(--text-faint);
+            font-size: 9.5px;
+            margin-top: 3px;
+            letter-spacing: 0.04em;
+        }
+        .participant-overview-count {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            flex: 0 0 auto;
+            margin-top: 3px;
+        }
+        .participant-overview-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 10px;
+        }
+        .participant-overview-metric .lbl {
+            color: var(--text-faint);
+            font-size: 8.8px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+        .participant-overview-metric .val {
+            color: var(--text);
+            font-size: 12px;
+            margin-top: 2px;
+            font-family: var(--font-mono);
+        }
+        .participant-overview-metric .val.pos,
+        .participant-overview-metric .val.pass { color: var(--pass); }
+        .participant-overview-metric .val.neg,
+        .participant-overview-metric .val.fail { color: var(--fail); }
+        .participant-detail-shell {
+            margin-top: 2px;
+        }
+
         /* ------ SCROLL/OVERFLOW ------ */
         .scroll-y {
             max-height: 60vh;
@@ -750,8 +974,154 @@
         .hint { font-size: calc(10.5px * var(--font-scale)); }
         .tag { font-size: calc(9.5px * var(--font-scale)); }
 
+        .estimator-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+        }
+        .estimator-title {
+            color: var(--accent);
+            font-size: calc(10px * var(--font-scale));
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+        }
+        .estimator-subtitle {
+            color: var(--text-faint);
+            font-size: calc(10px * var(--font-scale));
+            letter-spacing: 0.03em;
+        }
+        .estimator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .estimator-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-soft);
+            border-radius: 2px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .estimator-card.pass {
+            border-color: rgba(111, 178, 143, 0.28);
+        }
+        .estimator-card.fail {
+            border-color: rgba(196, 122, 94, 0.28);
+        }
+        .estimator-card.impossible {
+            border-color: var(--fail-dim);
+        }
+        .estimator-card.already {
+            border-color: var(--accent-dim);
+        }
+        .estimator-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .estimator-card-title {
+            font-family: var(--font-display);
+            font-size: calc(17px * var(--font-scale));
+            color: var(--text);
+            line-height: 1.1;
+        }
+        .estimator-card.pass .estimator-card-title {
+            color: var(--pass);
+        }
+        .estimator-card.fail .estimator-card-title {
+            color: var(--fail);
+        }
+        .estimator-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 7px;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            font-size: calc(9px * var(--font-scale));
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            white-space: nowrap;
+        }
+        .estimator-status.live {
+            border-color: var(--accent-dim);
+            color: var(--accent-hi);
+        }
+        .estimator-status.done {
+            border-color: var(--pass-dim);
+            color: var(--pass);
+        }
+        .estimator-status.blocked {
+            border-color: var(--fail-dim);
+            color: var(--fail);
+        }
+        .estimator-primary {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .estimator-price {
+            font-family: var(--font-display);
+            font-size: calc(24px * var(--font-scale));
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+        .estimator-card.pass .estimator-price {
+            color: var(--pass);
+        }
+        .estimator-card.fail .estimator-price {
+            color: var(--fail);
+        }
+        .estimator-price-sub {
+            color: var(--text-dim);
+            font-size: calc(10.5px * var(--font-scale));
+            letter-spacing: 0.03em;
+        }
+        .estimator-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 10px;
+        }
+        .estimator-metric .lbl {
+            color: var(--text-faint);
+            font-size: calc(8.8px * var(--font-scale));
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+        .estimator-metric .val {
+            color: var(--text);
+            font-size: calc(12px * var(--font-scale));
+            margin-top: 2px;
+            font-family: var(--font-mono);
+        }
+        .estimator-metric .val.pos,
+        .estimator-metric .val.pass {
+            color: var(--pass);
+        }
+        .estimator-metric .val.neg,
+        .estimator-metric .val.fail {
+            color: var(--fail);
+        }
+        .estimator-note {
+            color: var(--text-dim);
+            font-size: calc(10px * var(--font-scale));
+            letter-spacing: 0.03em;
+            line-height: 1.45;
+        }
+
         @media (max-width: 1100px) {
             .grid { grid-template-columns: 1fr; }
+            .participants-top-layout { grid-template-columns: 1fr; }
+            .participant-whale-board { grid-template-columns: 1fr; }
+            .estimator-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -771,8 +1141,9 @@
     <div class="grid">
         <!-- LEFT COLUMN: CONFIG + KEYFRAMES + PARTICIPANTS -->
         <div class="col">
-            <div class="panel">
+            <div class="panel collapsible" data-panel-id="proposal-config">
                 <div class="panel-title"><span>I · Proposal Configuration</span><span class="glyph">⚖</span></div>
+                <div class="panel-body">
                 <div class="control-stack">
                     <div class="field-grid">
                         <div>
@@ -879,10 +1250,12 @@
                     </div>
                     <div class="hint status-line" id="storage-status">Example data ready · local storage enabled</div>
                 </div>
+                </div>
             </div>
 
-            <div class="panel">
+            <div class="panel collapsible" data-panel-id="price-keyframes" data-collapsed="true">
                 <div class="panel-title"><span>II · Price Keyframes</span><span class="glyph">✦</span></div>
+                <div class="panel-body">
                 <table class="kf-table">
                     <thead>
                         <tr>
@@ -899,21 +1272,16 @@
                     <button class="accent small" id="kf-add">+ Add Keyframe</button>
                     <span class="hint">Drag points on the chart to reshape the price path</span>
                 </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-title"><span>IV · Participants & Positions</span><span class="glyph">☉</span></div>
-                <div id="participants"></div>
-                <div class="add-row">
-                    <button class="accent small" id="p-add">+ Add Participant</button>
                 </div>
             </div>
+
         </div>
 
         <!-- RIGHT COLUMN: CHART + OUTCOME -->
         <div class="col">
-            <div class="panel">
+            <div class="panel collapsible" data-panel-id="chart-panel">
                 <div class="panel-title"><span>III · Price Path & TWAP Envelope</span><span class="glyph">∫</span></div>
+                <div class="panel-body">
                 <div class="chart-wrap">
                     <svg class="chart" id="chart" viewBox="0 0 900 380" preserveAspectRatio="none"></svg>
                 </div>
@@ -938,10 +1306,12 @@
                     <div class="chart-zoom-readout" id="chart-zoom-readout">100%</div>
                     <button class="small" id="chart-zoom-reset">Reset</button>
                 </div>
+                </div>
             </div>
 
-            <div class="panel">
+            <div class="panel collapsible" data-panel-id="outcome-panel">
                 <div class="panel-title"><span>V · Outcome Projection</span><span class="glyph">⚶</span></div>
+                <div class="panel-body">
                 <div class="outcome-grid">
                     <div class="metric">
                         <div class="label">TWAP · PASS <span class="tag pass">to t</span></div>
@@ -971,7 +1341,24 @@
                         <div class="v-sub">outcome remains path-dependent</div>
                     </div>
                 </div>
+                <div class="estimator-stack">
+                    <div class="estimator-title">VI · TWAP Battle Estimator</div>
+                    <div class="estimator-subtitle">Flat-hold attack model from now to expiry. Core quantity is TWAP area; notional uses recent empirical repricing from loaded trades when available.</div>
+                    <div class="estimator-grid" id="twap-estimator-grid"></div>
+                    <div class="hint" id="twap-estimator-note">Needs recent trade samples to convert price move into rough notional.</div>
+                </div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div class="panel collapsible" data-panel-id="participants-panel">
+        <div class="panel-title"><span>IV · Participants, Positions & Whale Hunting</span><span class="glyph">☉</span></div>
+        <div class="panel-body">
+        <div id="participants"></div>
+        <div class="add-row">
+            <button class="accent small" id="p-add">+ Add Participant</button>
+        </div>
         </div>
     </div>
 
@@ -20991,8 +21378,15 @@ const BUILTIN_DEFAULT_STATE = {
         chartMinPrice: null,
         chartMaxPrice: null,
         chartZoomPct: 100,
-        fontScalePct: 100,
+        fontScalePct: 110,
         activeParticipantId: null,
+        panelCollapsed: {
+            "proposal-config": false,
+            "price-keyframes": true,
+            "participants-panel": false,
+            "chart-panel": false,
+            "outcome-panel": false,
+        },
     },
     currentTimeHours: 24,
 };
@@ -21001,6 +21395,14 @@ const STORAGE_KEYS = {
     local: "futarchy-proposal-simulator-local-v2",
     defaults: "futarchy-proposal-simulator-defaults-v2",
 };
+
+const BUILTIN_PANEL_COLLAPSED_STATE = Object.freeze({
+    "proposal-config": false,
+    "price-keyframes": true,
+    "participants-panel": false,
+    "chart-panel": false,
+    "outcome-panel": false,
+});
 
 const MONIKER_ADJECTIVES = [
     "Amber", "Aurelian", "Brass", "Cinder", "Crimson", "Dusken", "Gilded", "Ivory", "Liminal", "Obsidian",
@@ -21065,6 +21467,17 @@ function normalizeTrade(raw, fallbackTime) {
     return { t, market, side, shares, priceOverride, usdcValue };
 }
 
+function normalizePanelCollapsedState(raw) {
+    const normalized = {};
+    const source = raw && typeof raw === "object" ? raw : {};
+    const panelIds = Object.keys(BUILTIN_PANEL_COLLAPSED_STATE);
+    for (let i = 0, len = panelIds.length; i < len; i++) {
+        const panelId = panelIds[i];
+        normalized[panelId] = source[panelId] === undefined ? BUILTIN_PANEL_COLLAPSED_STATE[panelId] : Boolean(source[panelId]);
+    }
+    return normalized;
+}
+
 function normalizeParticipant(raw, index) {
     const address = String(raw && raw.address ? raw.address : "");
     const fallbackName = address ? monikerForAddress(address) : "Participant " + (index + 1);
@@ -21112,6 +21525,7 @@ function normalizeState(raw) {
             chartZoomPct: Math.max(25, Math.min(400, numberOr(uiRaw.chartZoomPct, fallback.ui.chartZoomPct))),
             fontScalePct: Math.max(70, Math.min(180, numberOr(uiRaw.fontScalePct, fallback.ui.fontScalePct))),
             activeParticipantId: uiRaw.activeParticipantId === null || uiRaw.activeParticipantId === undefined ? null : String(uiRaw.activeParticipantId),
+            panelCollapsed: normalizePanelCollapsedState(uiRaw.panelCollapsed),
         },
         currentTimeHours: Math.max(0, numberOr(next.currentTimeHours, fallback.currentTimeHours)),
         playing: false,
@@ -21149,6 +21563,7 @@ function applyScenarioState(raw) {
     state.ui = normalized.ui;
     state.currentTimeHours = normalized.currentTimeHours;
     applyFontScale();
+    applyPanelCollapseStates();
 }
 
 function serializeScenarioState() {
@@ -21184,6 +21599,64 @@ function applyFontScale() {
     document.documentElement.style.setProperty("--font-scale", String((state.ui.fontScalePct || 100) / 100));
 }
 
+function applyPanelCollapseStates() {
+    const panels = document.querySelectorAll(".panel[data-panel-id]");
+    for (let i = 0, len = panels.length; i < len; i++) {
+        const panel = panels[i];
+        const panelId = panel.getAttribute("data-panel-id") || "";
+        const collapsed = Boolean(state.ui && state.ui.panelCollapsed && state.ui.panelCollapsed[panelId]);
+        panel.setAttribute("data-collapsed", collapsed ? "true" : "false");
+        const title = panel.querySelector(".panel-title");
+        if (title) title.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    }
+}
+
+function togglePanelCollapsed(panelId) {
+    if (!state.ui.panelCollapsed || typeof state.ui.panelCollapsed !== "object") {
+        state.ui.panelCollapsed = normalizePanelCollapsedState(null);
+    }
+    state.ui.panelCollapsed[panelId] = !state.ui.panelCollapsed[panelId];
+    applyPanelCollapseStates();
+    schedulePersistLocalScenario();
+}
+
+function initCollapsiblePanels() {
+    const panels = document.querySelectorAll(".panel[data-panel-id]");
+    for (let i = 0, len = panels.length; i < len; i++) {
+        const panel = panels[i];
+        if (panel.getAttribute("data-collapse-ready") === "true") continue;
+        const panelId = panel.getAttribute("data-panel-id") || "";
+        const title = panel.querySelector(".panel-title");
+        if (!title) continue;
+        title.setAttribute("data-collapsible", "true");
+        title.setAttribute("tabindex", "0");
+        title.setAttribute("role", "button");
+        const meta = document.createElement("span");
+        meta.className = "panel-title-meta";
+        while (title.children.length > 1) {
+            meta.appendChild(title.children[1]);
+        }
+        const collapseGlyph = document.createElement("span");
+        collapseGlyph.className = "panel-collapse-glyph";
+        collapseGlyph.textContent = "▾";
+        meta.appendChild(collapseGlyph);
+        title.appendChild(meta);
+        title.onclick = () => {
+            togglePanelCollapsed(panelId);
+        };
+        title.onkeydown = (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                togglePanelCollapsed(panelId);
+            }
+        };
+        panel.setAttribute("data-collapse-ready", "true");
+    }
+    applyPanelCollapseStates();
+}
+
+let persistLocalScenarioTimer = null;
+
 function persistLocalScenario() {
     try {
         localStorage.setItem(STORAGE_KEYS.local, JSON.stringify(serializeScenarioState()));
@@ -21191,6 +21664,17 @@ function persistLocalScenario() {
     } catch (error) {
         return false;
     }
+}
+
+function schedulePersistLocalScenario(delayMs) {
+    const nextDelayMs = Math.max(0, numberOr(delayMs, 160));
+    if (persistLocalScenarioTimer !== null) {
+        window.clearTimeout(persistLocalScenarioTimer);
+    }
+    persistLocalScenarioTimer = window.setTimeout(() => {
+        persistLocalScenarioTimer = null;
+        persistLocalScenario();
+    }, nextDelayMs);
 }
 
 function loadLocalScenarioFromStorage() {
@@ -21742,6 +22226,242 @@ function currentVerdict(timeHours) {
         winner: !twapActive ? null : (effectivePass >= tf ? "PASS" : "FAIL"),
         margin: !twapActive ? Number.NaN : (effectivePass - tf),
     };
+}
+
+function medianNumber(values) {
+    const usable = [];
+    for (let i = 0, len = values.length; i < len; i++) {
+        const value = values[i];
+        if (Number.isFinite(value)) usable.push(value);
+    }
+    if (usable.length === 0) return Number.NaN;
+    usable.sort((leftValue, rightValue) => leftValue - rightValue);
+    const middleIndex = Math.floor(usable.length / 2);
+    if (usable.length % 2 === 1) return usable[middleIndex];
+    return (usable[middleIndex - 1] + usable[middleIndex]) / 2;
+}
+
+function collectTradesUpToTime(timeHours) {
+    const trades = [];
+    for (let i = 0, len = state.participants.length; i < len; i++) {
+        const participant = state.participants[i];
+        const participantTrades = Array.isArray(participant.trades) ? participant.trades : [];
+        for (let j = 0, jlen = participantTrades.length; j < jlen; j++) {
+            const trade = participantTrades[j];
+            if (trade.t > timeHours) continue;
+            trades.push(trade);
+        }
+    }
+    trades.sort((leftTrade, rightTrade) => leftTrade.t - rightTrade.t);
+    return trades;
+}
+
+function empiricalImpactEstimate(market, timeHours) {
+    const trades = collectTradesUpToTime(timeHours);
+    const samples = [];
+    let previousPrice = null;
+    for (let i = 0, len = trades.length; i < len; i++) {
+        const trade = trades[i];
+        if (trade.market !== market) continue;
+        const executionPrice = tradeExecutionPrice(trade);
+        if (!Number.isFinite(executionPrice)) continue;
+        if (previousPrice === null) {
+            previousPrice = executionPrice;
+            continue;
+        }
+        const deltaPrice = Math.abs(executionPrice - previousPrice);
+        previousPrice = executionPrice;
+        if (!(deltaPrice > 0)) continue;
+        const shares = Math.abs(numberOr(trade.shares, 0));
+        if (!(shares > 0)) continue;
+        let usdcValue = nullableNumber(trade.usdcValue);
+        if (!(usdcValue >= 0)) usdcValue = shares * executionPrice;
+        if (!(usdcValue > 0)) continue;
+        samples.push({
+            usdcPerPrice: usdcValue / deltaPrice,
+            sharesPerPrice: shares / deltaPrice,
+        });
+    }
+    if (samples.length === 0) return null;
+    const recentSamples = samples.slice(-8);
+    const usdcPerPrice = medianNumber(recentSamples.map((sample) => sample.usdcPerPrice));
+    const sharesPerPrice = medianNumber(recentSamples.map((sample) => sample.sharesPerPrice));
+    if (!Number.isFinite(usdcPerPrice) || !Number.isFinite(sharesPerPrice)) return null;
+    return {
+        sampleCount: recentSamples.length,
+        usdcPerPrice,
+        sharesPerPrice,
+    };
+}
+
+function battleEstimatorForSide(targetOutcome, scenarioMode, timeHours) {
+    const T = state.config.durationHours;
+    const S = twapWindowStartHours();
+    const observedEndHours = Math.max(S, Math.min(timeHours, T));
+    const remainHours = Math.max(0, T - observedEndHours);
+    const passMul = 1 + (state.config.teamSponsored ? state.config.teamBufferPct / 100 : 0);
+    const epsilon = 0.000001;
+    const currentPassPrice = priceAt(Math.min(timeHours, T), "pass");
+    const currentFailPrice = priceAt(Math.min(timeHours, T), "fail");
+    const Npass = cumulativeIntegralBetween(S, observedEndHours, "pass");
+    const Nfail = cumulativeIntegralBetween(S, observedEndHours, "fail");
+    const ceil = state.config.priceCeil;
+    const floor = state.config.priceFloor;
+
+    if (!(remainHours > 0)) {
+        return {
+            targetOutcome,
+            scenarioMode,
+            remainHours,
+            status: "closed",
+            statusClass: "blocked",
+            title: targetOutcome + " " + (scenarioMode === "flip" ? "Take Lead" : "Hard Lock"),
+            note: "Market already at expiry",
+        };
+    }
+
+    let requiredFlatPrice = Number.NaN;
+    let defendedPrice = Number.NaN;
+    let scenarioLabel = "";
+    const targetMarket = targetOutcome === "PASS" ? "PASS" : "FAIL";
+    const currentTargetPrice = targetOutcome === "PASS" ? currentPassPrice : currentFailPrice;
+
+    if (targetOutcome === "PASS") {
+        defendedPrice = scenarioMode === "flip" ? currentFailPrice : ceil;
+        scenarioLabel = scenarioMode === "flip" ? "FAIL static at current mark" : "FAIL defends to ceiling";
+        requiredFlatPrice = (((Nfail + defendedPrice * remainHours) / passMul) - Npass) / remainHours;
+    } else {
+        defendedPrice = scenarioMode === "flip" ? currentPassPrice : ceil;
+        scenarioLabel = scenarioMode === "flip" ? "PASS static at current mark" : "PASS defends to ceiling";
+        requiredFlatPrice = ((passMul * (Npass + defendedPrice * remainHours)) - Nfail) / remainHours + epsilon;
+    }
+
+    const deltaFromCurrent = requiredFlatPrice - currentTargetPrice;
+    const twapAreaDelta = deltaFromCurrent * remainHours;
+    const impact = empiricalImpactEstimate(targetMarket, timeHours);
+    const approxShares = impact && deltaFromCurrent > 0 ? impact.sharesPerPrice * deltaFromCurrent : Number.NaN;
+    const approxUsdc = impact && deltaFromCurrent > 0 ? impact.usdcPerPrice * deltaFromCurrent : Number.NaN;
+
+    let status = "live";
+    let statusClass = "live";
+    let note = "Reprice now, then hold flat through expiry.";
+    if (deltaFromCurrent <= 0 || requiredFlatPrice <= floor) {
+        status = "already";
+        statusClass = "done";
+        note = scenarioMode === "lock"
+            ? "Already sufficient under this lock condition."
+            : "Already sufficient if current mark simply holds flat.";
+    } else if (requiredFlatPrice > ceil) {
+        status = "impossible";
+        statusClass = "blocked";
+        note = "Would need a flat price above the configured ceiling.";
+    }
+
+    return {
+        targetOutcome,
+        targetMarket,
+        scenarioMode,
+        title: targetOutcome + " " + (scenarioMode === "flip" ? "Take Lead" : "Hard Lock"),
+        status,
+        statusClass,
+        note,
+        scenarioLabel,
+        remainHours,
+        currentTargetPrice,
+        defendedPrice,
+        requiredFlatPrice,
+        deltaFromCurrent,
+        twapAreaDelta,
+        approxShares,
+        approxUsdc,
+        impact,
+    };
+}
+
+function renderBattleEstimator() {
+    const grid = document.getElementById("twap-estimator-grid");
+    const note = document.getElementById("twap-estimator-note");
+    if (!grid || !note) return;
+    grid.innerHTML = "";
+
+    const t = state.currentTimeHours;
+    const estimates = [
+        battleEstimatorForSide("PASS", "flip", t),
+        battleEstimatorForSide("PASS", "lock", t),
+        battleEstimatorForSide("FAIL", "flip", t),
+        battleEstimatorForSide("FAIL", "lock", t),
+    ];
+
+    let hasImpact = false;
+    for (let i = 0, len = estimates.length; i < len; i++) {
+        const estimate = estimates[i];
+        if (estimate.impact) hasImpact = true;
+        const card = document.createElement("div");
+        card.className = "estimator-card " + estimate.targetOutcome.toLowerCase() + (estimate.status === "impossible" || estimate.status === "closed" ? " impossible" : "") + (estimate.status === "already" ? " already" : "");
+
+        const head = document.createElement("div");
+        head.className = "estimator-card-head";
+        const title = document.createElement("div");
+        title.className = "estimator-card-title";
+        title.textContent = estimate.title;
+        head.appendChild(title);
+        const status = document.createElement("div");
+        status.className = "estimator-status " + estimate.statusClass;
+        status.textContent = estimate.status === "already" ? "Already There" : (estimate.status === "impossible" ? "Ceiling Blocked" : (estimate.status === "closed" ? "Closed" : "Needs Reprice"));
+        head.appendChild(status);
+        card.appendChild(head);
+
+        const primary = document.createElement("div");
+        primary.className = "estimator-primary";
+        const price = document.createElement("div");
+        price.className = "estimator-price";
+        price.textContent = Number.isFinite(estimate.requiredFlatPrice) ? fmt(estimate.requiredFlatPrice, 4) : "—";
+        primary.appendChild(price);
+        const priceSub = document.createElement("div");
+        priceSub.className = "estimator-price-sub";
+        priceSub.textContent = "required flat " + estimate.targetMarket + " price from now to expiry";
+        primary.appendChild(priceSub);
+        card.appendChild(primary);
+
+        const metrics = document.createElement("div");
+        metrics.className = "estimator-metrics";
+        const metricDefs = [
+            { lbl: "Current " + estimate.targetMarket, val: fmt(estimate.currentTargetPrice, 4), cls: estimate.targetOutcome.toLowerCase() },
+            { lbl: "Δ Price Now", val: fmtSigned(estimate.deltaFromCurrent, 4), cls: estimate.deltaFromCurrent >= 0 ? "pos" : "pass" },
+            { lbl: "Δ TWAP Area", val: Number.isFinite(estimate.twapAreaDelta) ? fmtSigned(estimate.twapAreaDelta, 4) + " px·h" : "—", cls: estimate.twapAreaDelta >= 0 ? "pos" : "pass" },
+            { lbl: "Window Left", val: fmt(estimate.remainHours, 3) + "h", cls: "" },
+            { lbl: "Opposition", val: Number.isFinite(estimate.defendedPrice) ? fmt(estimate.defendedPrice, 4) : "—", cls: "" },
+            { lbl: "Approx One-Shot", val: Number.isFinite(estimate.approxUsdc) ? "$" + fmt(estimate.approxUsdc, 2) : "—", cls: Number.isFinite(estimate.approxUsdc) ? "" : "" },
+            { lbl: "Approx Shares", val: Number.isFinite(estimate.approxShares) ? fmt(estimate.approxShares, 0) : "—", cls: "" },
+            { lbl: "Assumption", val: estimate.scenarioLabel, cls: "" },
+        ];
+        for (let mi = 0, mlen = metricDefs.length; mi < mlen; mi++) {
+            const metricDef = metricDefs[mi];
+            const metric = document.createElement("div");
+            metric.className = "estimator-metric";
+            const lbl = document.createElement("div");
+            lbl.className = "lbl";
+            lbl.textContent = metricDef.lbl;
+            const val = document.createElement("div");
+            val.className = "val " + metricDef.cls;
+            val.textContent = metricDef.val;
+            metric.appendChild(lbl);
+            metric.appendChild(val);
+            metrics.appendChild(metric);
+        }
+        card.appendChild(metrics);
+
+        const noteLine = document.createElement("div");
+        noteLine.className = "estimator-note";
+        noteLine.textContent = estimate.note;
+        card.appendChild(noteLine);
+
+        grid.appendChild(card);
+    }
+
+    note.textContent = hasImpact
+        ? "Approx one-shot notional uses median recent repricing from loaded trades. It is a crude mark estimate, not a slippage-proof execution guarantee."
+        : "No usable trade-impact samples yet. The estimator still gives the exact required flat price and TWAP-area delta, but notional stays blank until trades with price movement exist.";
 }
 
 /* =====================================================================
@@ -22462,64 +23182,291 @@ function renderOutcome() {
         main.innerHTML = '<span class="key">' + v.winner + '</span> — projected at current TWAP trajectory <span class="lock-badge live">LIVE</span>';
         sub.textContent = "margin " + fmtSigned(v.margin, 4) + " · outcome still reversible";
     }
+
+    renderBattleEstimator();
 }
 
 /* =====================================================================
  *   RENDERING · PARTICIPANTS
  * ===================================================================== */
 
+function projectedOutcomeAt(timeHours) {
+    const lock = lockStatus(timeHours);
+    if (lock.locked) return lock.locked;
+    const liveVerdict = currentVerdict(timeHours);
+    if (liveVerdict.winner) return liveVerdict.winner;
+    const finalVerdict = currentVerdict(state.config.durationHours);
+    return finalVerdict.winner;
+}
+
+function positionFromSortedTrades(participant, sortedTrades, timeHours) {
+    let usdc = participant.usdcStart;
+    let passShares = 0;
+    let failShares = 0;
+    for (let i = 0, len = sortedTrades.length; i < len; i++) {
+        const tr = sortedTrades[i];
+        if (tr.t > timeHours) break;
+        const price = tradeExecutionPrice(tr);
+        const cashFlow = (tr.side === "BUY" ? -1 : 1) * tr.shares * price;
+        usdc += cashFlow;
+        if (tr.market === "PASS") {
+            passShares += (tr.side === "BUY" ? 1 : -1) * tr.shares;
+        } else {
+            failShares += (tr.side === "BUY" ? 1 : -1) * tr.shares;
+        }
+    }
+    return { usdc, passShares, failShares };
+}
+
+function participantSnapshotAt(participant, timeHours) {
+    const sortedTrades = participant.trades.slice().sort((leftTrade, rightTrade) => leftTrade.t - rightTrade.t);
+    const currentPosition = positionFromSortedTrades(participant, sortedTrades, timeHours);
+    const finalPosition = positionFromSortedTrades(participant, sortedTrades, state.config.durationHours);
+    const pnlPass = finalPosition.usdc + finalPosition.passShares - participant.usdcStart;
+    const pnlFail = finalPosition.usdc + finalPosition.failShares - participant.usdcStart;
+    const projectedOutcome = projectedOutcomeAt(timeHours);
+    const projectedPnl = projectedOutcome === "PASS" ? pnlPass : (projectedOutcome === "FAIL" ? pnlFail : Number.NaN);
+    const reversalPnl = projectedOutcome === "PASS" ? pnlFail : (projectedOutcome === "FAIL" ? pnlPass : Number.NaN);
+    return {
+        participant,
+        sortedTrades,
+        currentPosition,
+        finalPosition,
+        pnlPass,
+        pnlFail,
+        projectedOutcome,
+        projectedPnl,
+        reversalPnl,
+        swing: pnlPass - pnlFail,
+        tradeCount: sortedTrades.length,
+    };
+}
+
+function compareSnapshotMagnitude(leftSnapshot, rightSnapshot) {
+    const leftMagnitude = Math.abs(numberOr(leftSnapshot.projectedPnl, 0));
+    const rightMagnitude = Math.abs(numberOr(rightSnapshot.projectedPnl, 0));
+    if (rightMagnitude !== leftMagnitude) return rightMagnitude - leftMagnitude;
+    if (rightSnapshot.tradeCount !== leftSnapshot.tradeCount) return rightSnapshot.tradeCount - leftSnapshot.tradeCount;
+    return String(leftSnapshot.participant.name || "").localeCompare(String(rightSnapshot.participant.name || ""));
+}
+
+function buildWhaleRow(snapshot, labelValue, onSelect) {
+    const row = document.createElement("div");
+    row.className = "whale-row";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "whale-jump";
+    button.onclick = onSelect;
+
+    const name = document.createElement("span");
+    name.className = "whale-row-name";
+    name.textContent = snapshot.participant.name;
+    button.appendChild(name);
+
+    const sub = document.createElement("span");
+    sub.className = "whale-row-sub";
+    sub.textContent = snapshot.participant.address ? compressAddress(snapshot.participant.address) : (snapshot.tradeCount + " orders");
+    button.appendChild(sub);
+
+    const value = document.createElement("div");
+    value.className = "whale-row-value " + (labelValue >= 0 ? "pos" : "neg");
+    value.textContent = fmtSigned(labelValue, 2);
+
+    row.appendChild(button);
+    row.appendChild(value);
+    return row;
+}
+
 function renderParticipants() {
     const container = document.getElementById("participants");
     container.innerHTML = "";
-    const sortedParticipants = participantsSortedForDisplay();
-    if (sortedParticipants.length === 0) {
+    const availableParticipants = participantsSortedForDisplay();
+    if (availableParticipants.length === 0) {
         const empty = document.createElement("div");
         empty.className = "participant-empty";
         empty.textContent = "No participants loaded";
         container.appendChild(empty);
         return;
     }
-    const activeParticipantId = ensureActiveParticipantId(sortedParticipants);
-    const t = state.currentTimeHours;
 
+    const activeParticipantId = ensureActiveParticipantId(availableParticipants);
+    const t = state.currentTimeHours;
+    const snapshots = [];
+    for (let i = 0, len = availableParticipants.length; i < len; i++) {
+        snapshots.push(participantSnapshotAt(availableParticipants[i], t));
+    }
+    snapshots.sort(compareSnapshotMagnitude);
+
+    const projectedOutcome = projectedOutcomeAt(t);
     const summaryRow = document.createElement("div");
     summaryRow.className = "participant-summary-row";
-    summaryRow.innerHTML = "<span>Participants " + sortedParticipants.length + "</span><span>Sorted by order count</span>";
+    summaryRow.innerHTML = "<span>Participants " + snapshots.length + "</span><span>Sorted by projected P&amp;L magnitude</span>";
     container.appendChild(summaryRow);
 
-    const tabs = document.createElement("div");
-    tabs.className = "participant-tabs";
-    for (let pi = 0, plen = sortedParticipants.length; pi < plen; pi++) {
-        const participant = sortedParticipants[pi];
-        const tabButton = document.createElement("button");
-        tabButton.type = "button";
-        tabButton.className = "participant-tab" + (participant.id === activeParticipantId ? " active" : "");
-        tabButton.title = participant.address ? participant.name + " · " + participant.address : participant.name;
-        tabButton.innerHTML = '<span class="participant-tab-name">' + participant.name + '</span>'
-            + '<span class="participant-tab-count">' + participantTradeCount(participant) + '</span>';
-        tabButton.onclick = () => {
-            state.ui.activeParticipantId = participant.id;
-            renderParticipants();
-            persistLocalScenario();
-        };
-        tabs.appendChild(tabButton);
-    }
-    container.appendChild(tabs);
+    const whaleBoard = document.createElement("div");
+    whaleBoard.className = "participant-whale-board";
 
-    let p = sortedParticipants[0];
-    for (let pi = 0, plen = sortedParticipants.length; pi < plen; pi++) {
-        if (sortedParticipants[pi].id === activeParticipantId) {
-            p = sortedParticipants[pi];
+    const harpoonTarget = snapshots.slice().sort((leftSnapshot, rightSnapshot) => {
+        const swingDelta = Math.abs(rightSnapshot.swing) - Math.abs(leftSnapshot.swing);
+        if (swingDelta !== 0) return swingDelta;
+        return compareSnapshotMagnitude(leftSnapshot, rightSnapshot);
+    })[0] || null;
+
+    const heroCard = document.createElement("div");
+    heroCard.className = "whale-card";
+    heroCard.innerHTML = '<div class="whale-card-title">Man the Harpoons</div>';
+    if (harpoonTarget) {
+        const heroName = document.createElement("div");
+        heroName.className = "whale-hero-name";
+        heroName.textContent = harpoonTarget.participant.name;
+        heroCard.appendChild(heroName);
+
+        const heroMetric = document.createElement("div");
+        heroMetric.className = "whale-hero-metric " + (harpoonTarget.projectedPnl >= 0 ? "pos" : "neg");
+        heroMetric.textContent = fmtSigned(harpoonTarget.projectedPnl, 2);
+        heroCard.appendChild(heroMetric);
+
+        const heroSub = document.createElement("div");
+        heroSub.className = "whale-hero-sub";
+        heroSub.textContent = "Projected " + projectedOutcome + " winner · flip swing " + fmtSigned(harpoonTarget.swing, 2)
+            + " · reverse book " + fmtSigned(harpoonTarget.reversalPnl, 2);
+        heroCard.appendChild(heroSub);
+    }
+    whaleBoard.appendChild(heroCard);
+
+    const winnersCard = document.createElement("div");
+    winnersCard.className = "whale-card";
+    winnersCard.innerHTML = '<div class="whale-card-title">Projected Winners</div>';
+    const winnersList = document.createElement("div");
+    winnersList.className = "whale-list";
+    const projectedWinners = snapshots
+        .filter((snapshot) => Number.isFinite(snapshot.projectedPnl) && snapshot.projectedPnl >= 0)
+        .sort((leftSnapshot, rightSnapshot) => rightSnapshot.projectedPnl - leftSnapshot.projectedPnl)
+        .slice(0, 4);
+    for (let i = 0, len = projectedWinners.length; i < len; i++) {
+        const snapshot = projectedWinners[i];
+        winnersList.appendChild(buildWhaleRow(snapshot, snapshot.projectedPnl, () => {
+            state.ui.activeParticipantId = snapshot.participant.id;
+            renderParticipants();
+            schedulePersistLocalScenario();
+        }));
+    }
+    if (projectedWinners.length === 0) {
+        const none = document.createElement("div");
+        none.className = "whale-hero-sub";
+        none.textContent = "No positive book under the current projection";
+        winnersList.appendChild(none);
+    }
+    winnersCard.appendChild(winnersList);
+    whaleBoard.appendChild(winnersCard);
+
+    const losersCard = document.createElement("div");
+    losersCard.className = "whale-card";
+    losersCard.innerHTML = '<div class="whale-card-title">Projected Losers</div>';
+    const losersList = document.createElement("div");
+    losersList.className = "whale-list";
+    const projectedLosers = snapshots
+        .filter((snapshot) => Number.isFinite(snapshot.projectedPnl) && snapshot.projectedPnl < 0)
+        .sort((leftSnapshot, rightSnapshot) => leftSnapshot.projectedPnl - rightSnapshot.projectedPnl)
+        .slice(0, 4);
+    for (let i = 0, len = projectedLosers.length; i < len; i++) {
+        const snapshot = projectedLosers[i];
+        losersList.appendChild(buildWhaleRow(snapshot, snapshot.projectedPnl, () => {
+            state.ui.activeParticipantId = snapshot.participant.id;
+            renderParticipants();
+            schedulePersistLocalScenario();
+        }));
+    }
+    if (projectedLosers.length === 0) {
+        const none = document.createElement("div");
+        none.className = "whale-hero-sub";
+        none.textContent = "No negative book under the current projection";
+        losersList.appendChild(none);
+    }
+    losersCard.appendChild(losersList);
+    whaleBoard.appendChild(losersCard);
+
+    const layout = document.createElement("div");
+    layout.className = "participants-top-layout";
+    const leftColumn = document.createElement("div");
+    leftColumn.className = "participants-left-column";
+    const rightColumn = document.createElement("div");
+    rightColumn.className = "participants-right-column";
+    const detailRow = document.createElement("div");
+    detailRow.className = "participant-detail-row";
+    leftColumn.appendChild(whaleBoard);
+
+    const overviewGrid = document.createElement("div");
+    overviewGrid.className = "participant-overview-grid";
+    for (let i = 0, len = snapshots.length; i < len; i++) {
+        const snapshot = snapshots[i];
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "participant-overview-card" + (snapshot.participant.id === activeParticipantId ? " active" : "");
+        card.title = snapshot.participant.address ? snapshot.participant.name + " · " + snapshot.participant.address : snapshot.participant.name;
+        card.onclick = () => {
+            state.ui.activeParticipantId = snapshot.participant.id;
+            renderParticipants();
+            schedulePersistLocalScenario();
+        };
+
+        const head = document.createElement("div");
+        head.className = "participant-overview-head";
+        const titleWrap = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "participant-overview-name";
+        name.textContent = snapshot.participant.name;
+        titleWrap.appendChild(name);
+        const addr = document.createElement("div");
+        addr.className = "participant-overview-addr";
+        addr.textContent = snapshot.participant.address ? compressAddress(snapshot.participant.address) : "manual participant";
+        titleWrap.appendChild(addr);
+        head.appendChild(titleWrap);
+        const count = document.createElement("div");
+        count.className = "participant-overview-count";
+        count.textContent = snapshot.tradeCount + " ord";
+        head.appendChild(count);
+        card.appendChild(head);
+
+        const metrics = document.createElement("div");
+        metrics.className = "participant-overview-metrics";
+        const metricDefs = [
+            { lbl: "Projected " + projectedOutcome, val: fmtSigned(snapshot.projectedPnl, 2), cls: snapshot.projectedPnl >= 0 ? "pos" : "neg" },
+            { lbl: "Flip swing", val: fmtSigned(snapshot.swing, 2), cls: snapshot.swing >= 0 ? "pos" : "neg" },
+            { lbl: "PASS shares @ t", val: fmt(snapshot.currentPosition.passShares, 0), cls: snapshot.currentPosition.passShares > 0 ? "pass" : "" },
+            { lbl: "FAIL shares @ t", val: fmt(snapshot.currentPosition.failShares, 0), cls: snapshot.currentPosition.failShares > 0 ? "fail" : "" },
+        ];
+        for (let mi = 0, mlen = metricDefs.length; mi < mlen; mi++) {
+            const metricDef = metricDefs[mi];
+            const metric = document.createElement("div");
+            metric.className = "participant-overview-metric";
+            const lbl = document.createElement("div");
+            lbl.className = "lbl";
+            lbl.textContent = metricDef.lbl;
+            const val = document.createElement("div");
+            val.className = "val " + metricDef.cls;
+            val.textContent = metricDef.val;
+            metric.appendChild(lbl);
+            metric.appendChild(val);
+            metrics.appendChild(metric);
+        }
+        card.appendChild(metrics);
+        overviewGrid.appendChild(card);
+    }
+    rightColumn.appendChild(overviewGrid);
+
+    let selectedSnapshot = snapshots[0];
+    for (let i = 0, len = snapshots.length; i < len; i++) {
+        if (snapshots[i].participant.id === activeParticipantId) {
+            selectedSnapshot = snapshots[i];
             break;
         }
     }
 
-    const pos = positionAt(p, t);
-    const pnlPass = pnlUnder(p, "PASS");
-    const pnlFail = pnlUnder(p, "FAIL");
-
+    const p = selectedSnapshot.participant;
     const wrap = document.createElement("div");
-    wrap.className = "participant-shell";
+    wrap.className = "participant-shell participant-detail-shell";
 
     const head = document.createElement("div");
     head.className = "participant-head";
@@ -22527,7 +23474,11 @@ function renderParticipants() {
     nameInput.type = "text";
     nameInput.className = "p-name";
     nameInput.value = p.name;
-    nameInput.oninput = () => { p.name = nameInput.value; persistLocalScenario(); };
+    nameInput.oninput = () => {
+        p.name = nameInput.value;
+        schedulePersistLocalScenario();
+        renderParticipants();
+    };
     head.appendChild(nameInput);
 
     const headRight = document.createElement("div");
@@ -22547,8 +23498,8 @@ function renderParticipants() {
         const v = parseFloat(usdcInput.value);
         if (Number.isFinite(v)) {
             p.usdcStart = v;
+            schedulePersistLocalScenario();
             renderParticipants();
-            persistLocalScenario();
         }
     };
     const usdcWrap = document.createElement("div");
@@ -22564,8 +23515,8 @@ function renderParticipants() {
         if (idx >= 0) state.participants.splice(idx, 1);
         const nextSortedParticipants = participantsSortedForDisplay();
         state.ui.activeParticipantId = nextSortedParticipants.length > 0 ? nextSortedParticipants[0].id : null;
+        schedulePersistLocalScenario();
         renderParticipants();
-        persistLocalScenario();
     };
     headRight.appendChild(delBtn);
 
@@ -22582,11 +23533,11 @@ function renderParticipants() {
     const ledger = document.createElement("div");
     ledger.className = "p-ledger";
     const cells = [
-        { lbl: "USDC @ t", val: fmt(pos.usdc, 2), cls: "" },
-        { lbl: "PASS shares", val: fmt(pos.passShares, 0), cls: pos.passShares > 0 ? "pass" : "" },
-        { lbl: "FAIL shares", val: fmt(pos.failShares, 0), cls: pos.failShares > 0 ? "fail" : "" },
-        { lbl: "P&L if PASS wins", val: fmtSigned(pnlPass, 2), cls: pnlPass >= 0 ? "pos" : "neg" },
-        { lbl: "P&L if FAIL wins", val: fmtSigned(pnlFail, 2), cls: pnlFail >= 0 ? "pos" : "neg" },
+        { lbl: "USDC @ t", val: fmt(selectedSnapshot.currentPosition.usdc, 2), cls: "" },
+        { lbl: "PASS shares", val: fmt(selectedSnapshot.currentPosition.passShares, 0), cls: selectedSnapshot.currentPosition.passShares > 0 ? "pass" : "" },
+        { lbl: "FAIL shares", val: fmt(selectedSnapshot.currentPosition.failShares, 0), cls: selectedSnapshot.currentPosition.failShares > 0 ? "fail" : "" },
+        { lbl: "P&L if PASS wins", val: fmtSigned(selectedSnapshot.pnlPass, 2), cls: selectedSnapshot.pnlPass >= 0 ? "pos" : "neg" },
+        { lbl: "P&L if FAIL wins", val: fmtSigned(selectedSnapshot.pnlFail, 2), cls: selectedSnapshot.pnlFail >= 0 ? "pos" : "neg" },
     ];
     for (let i = 0, len = cells.length; i < len; i++) {
         const c = cells[i];
@@ -22610,7 +23561,7 @@ function renderParticipants() {
     thead.innerHTML = "<tr><th>t (h)</th><th>Mkt</th><th>Side</th><th>Shares</th><th>Px</th><th></th></tr>";
     trTable.appendChild(thead);
     const tbody = document.createElement("tbody");
-    const trades = p.trades.slice().sort((leftTrade, rightTrade) => leftTrade.t - rightTrade.t);
+    const trades = selectedSnapshot.sortedTrades;
     for (let ti = 0, tlen = trades.length; ti < tlen; ti++) {
         const tr = trades[ti];
         const realIdx = p.trades.indexOf(tr);
@@ -22718,7 +23669,11 @@ function renderParticipants() {
     addRow.appendChild(addBtn);
     wrap.appendChild(addRow);
 
-    container.appendChild(wrap);
+    detailRow.appendChild(wrap);
+    layout.appendChild(leftColumn);
+    layout.appendChild(rightColumn);
+    container.appendChild(layout);
+    container.appendChild(detailRow);
 }
 
 document.getElementById("p-add").onclick = () => {
@@ -22748,7 +23703,7 @@ function setChartZoomPct(value, shouldRender) {
     const next = Math.max(25, Math.min(400, numberOr(value, 100)));
     state.ui.chartZoomPct = Math.round(next / 5) * 5;
     syncZoomControls();
-    persistLocalScenario();
+    schedulePersistLocalScenario();
     if (shouldRender) renderChart();
 }
 
@@ -22889,7 +23844,8 @@ function renderAll() {
     renderParticipants();
     syncTimeSlider();
     syncZoomControls();
-    persistLocalScenario();
+    applyPanelCollapseStates();
+    schedulePersistLocalScenario();
 }
 
 function hookStorageControls() {
@@ -23032,6 +23988,7 @@ function bootstrapScenario() {
 bootstrapScenario();
 bindConfig();
 hookStorageControls();
+initCollapsiblePanels();
 syncZoomControls();
 renderAll();
 
