@@ -1,0 +1,211 @@
+SOLOMON DAO LLC PUBLIC GOODS GOVERNANCE REPOSITORY LICENSE
+
+Version 1.0 - Effective 22 April 2026
+
+================================================================================
+
+SOLOMON DAO LLC (the "DAO"), a Marshall Islands DAO LLC organized under the
+Decentralized Autonomous Organizations Act of 2022 as amended.
+<https://solomondao.org>
+
+All rights reserved except as expressly granted in this License.
+
+This License applies to the Repository Materials described below. It is intended
+to make governance materials and public-good drafting surfaces available for
+reuse by MetaDAO and associated projects that choose to use them, while
+preserving:
+
+(a) attribution, scope clarity, and non-endorsement;
+
+(b) the separation between publication of governance materials and any live
+    implementation, operation, treasury activity, or deployment; and
+
+(c) the Protocol IP firewall and the principle that publication of materials
+    does not itself create operational control, agency, or implementation
+    responsibility.
+
+This is a governance-materials license. It is not an open-source license for
+Protocol IP, implementation code, deployments, markets, treasury operations, or
+other live operational arrangements.
+
+================================================================================
+
+PROTOCOL IP FIREWALL
+
+================================================================================
+
+"Protocol" in this License has the same meaning as "Protocol IP" as defined in
+the Company Agreement of SOLOMON DAO LLC - design, documentation, code,
+repositories, and other intellectual property. It does not mean an operating
+business, service, issuer, custodian, counterparty, or other person or entity.
+
+The DAO may publish, license, or make available governance materials, public
+reference materials, and other Repository Materials. Doing so does not mean the
+DAO operates, controls, administers, maintains, or supports any implementation,
+deployment, market, treasury, service, issuer, custodian, or other live
+operation that references or adopts those materials.
+
+Nothing in this License or the Repository Materials constitutes or implies that
+the DAO operates, provides, maintains, or supports any deployment or service.
+Adopters, implementers, operators, counterparties, committees, and contributors
+act in their own capacity and remain responsible for their own conduct,
+approvals, and operations.
+
+================================================================================
+
+1. DEFINITIONS
+
+1.1 "Repository" means the source code repository containing this License.
+
+1.2 "Repository Materials" means all files, folders, and content in the
+Repository.
+
+1.3 "Governance Materials" means templates, documents, packs, policies,
+procedures, examples, registries, metadata shapes, drafting surfaces, and other
+materials in the Repository that are intended for governance or
+governance-adjacent use, including without limitation: proposals, resolutions,
+charters, committee or subcommittee materials, SOPs, notices, memoranda,
+register-style records, policy drafts, formatting packs, and record-based
+structuring conventions used to support such materials.
+
+1.4 "Governance Use" means using the Governance Materials to create, document,
+administer, support, or evidence a governance or governance-adjacent process or
+record, including without limitation: proposals, resolutions, notices, votes,
+treasury approvals, committee processes, charters, operating procedures,
+policies, or other instruments intended to be adopted, referenced, relied on,
+or maintained as part of a governance system or decision process.
+
+1.5 "Reference Use" means viewing, studying, discussing, indexing, linking to,
+quoting, or evaluating the Repository Materials without adopting them into a
+live governance or operational process.
+
+1.6 "MetaDAO" means the MetaDAO governance system and its public governance
+records as they may exist from time to time.
+
+1.7 "MetaDAO Cohort" means an entity, workstream, committee, or project
+designated as a cohort under the MetaDAO governance system, as evidenced by the
+relevant MetaDAO governance records.
+
+1.8 "Associated Project" means a project, working group, ecosystem initiative,
+or other governance-adjacent effort that wishes to adopt or adapt Repository
+Materials in connection with MetaDAO, a MetaDAO Cohort, or the broader MetaDAO
+public-goods ecosystem.
+
+1.9 "Implementation" means any deployment, system, product, service, issuer,
+custody setup, market, treasury operation, or other live operational
+arrangement.
+
+================================================================================
+
+2. OWNERSHIP; SCOPE
+
+2.1 The DAO owns or controls the Repository Materials except to the extent a
+file states otherwise. This License grants permissions only as expressly stated
+below.
+
+2.2 Any access controls, gating, publication choices, or curation decisions for
+the Repository are separate from this License. Nothing in this License obligates
+the DAO to publish, maintain, or continue publishing any Repository Material.
+
+================================================================================
+
+3. GRANT OF RIGHTS
+
+3.1 Reference Use. Permission is hereby granted, free of charge, to any person
+obtaining a copy of the Repository Materials to engage in Reference Use without
+restriction, subject to Sections 4 and 5.
+
+3.2 Governance Use by MetaDAO ecosystem participants. Subject to Sections 4 and
+5, permission is hereby granted, free of charge, to MetaDAO, MetaDAO Cohorts,
+and Associated Projects to use, copy, modify, adapt, publish, distribute,
+and maintain the Governance Materials for Governance Use.
+
+3.3 Internal adaptation and redistribution. The grant in Section 3.2 includes
+permission to fork, vendor, adapt, annotate, localize, and maintain derivative
+versions of the Governance Materials for Governance Use within or alongside
+MetaDAO and Associated Projects.
+
+3.4 Attribution notice. The above copyright notice and this permission notice
+shall be included in all copies or substantial portions of the Repository
+Materials.
+
+3.5 No patent grant. Nothing in this License grants any patent rights.
+
+================================================================================
+
+4. EXCLUSIONS AND LIMITATIONS
+
+4.1 No marks. Nothing in this License grants any rights to DAO names, brands,
+marks, logos, or other identifiers, except as required for reasonable and
+customary attribution.
+
+4.2 No operational rights. Nothing in this License grants any right to operate,
+control, direct, administer, maintain, or represent any Implementation.
+
+4.3 No implied adoption. Publication or availability of a Repository Material
+does not mean it has been adopted by the DAO, MetaDAO, any MetaDAO Cohort, or
+any Associated Project.
+
+4.4 No collapse of separate actors. Use of Repository Materials does not create
+agency, fiduciary status, partnership, joint venture, control, supervision, or
+attribution between the DAO and any adopter, operator, contributor, committee,
+licensee, or third party.
+
+4.5 Protocol IP and implementations excluded. Any right to use Protocol IP,
+implementation code, deployment logic, live market infrastructure, treasury
+operations, or other Implementation remains governed exclusively by the
+applicable agreements, governance approvals, or other written arrangements.
+
+4.6 Outside-scope governance use. Governance Use outside MetaDAO, MetaDAO
+Cohorts, and Associated Projects is not granted by this License unless
+separately authorized in writing or by formal governance action.
+
+================================================================================
+
+5. FILE-SPECIFIC TERMS; SEPARATE LICENSES
+
+5.1 If a file in the Repository carries an explicit license header, metadata
+marker, or separate license file indicating different terms, those different
+terms control for that file.
+
+5.2 Third-party materials included in the Repository, if any, remain subject to
+their respective licenses.
+
+================================================================================
+
+6. CONTRIBUTIONS
+
+6.1 "Contribution" means any submission of content to the DAO for inclusion in
+the Repository, including pull requests, patches, issues with attached files, or
+direct submissions.
+
+6.2 By making a Contribution, you represent that you have the right to submit
+it, and you grant to the DAO a perpetual, worldwide, irrevocable, royalty-free,
+transferable license to use, reproduce, modify, display, perform, distribute,
+and otherwise exploit the Contribution, and to sublicense the Contribution as
+part of the Repository Materials under this License.
+
+6.3 The DAO has no obligation to accept any Contribution.
+
+================================================================================
+
+7. DISCLAIMER OF WARRANTY
+
+7.1 THE REPOSITORY MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+================================================================================
+
+8. LIMITATION OF LIABILITY
+
+8.1 IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE REPOSITORY MATERIALS
+OR THE USE OR OTHER DEALINGS IN THE REPOSITORY MATERIALS.
+
+================================================================================
+
+END OF LICENSE
+
+================================================================================
